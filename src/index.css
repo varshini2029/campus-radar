@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+::selection { background: #1f8a52; color: #fff; }
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.animate-pulse-glow { animation: pulse 1.6s ease-in-out infinite; }
+
+.scrollbar-thin::-webkit-scrollbar { width: 6px; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: #223040; border-radius: 3px; }
+
+@layer components {
+  .field-input {
+    @apply w-full bg-void border border-gridline text-textPrimary px-3.5 py-3 rounded-md text-sm outline-none transition-colors;
+  }
+  .field-input:focus { @apply border-sweep; }
+}
